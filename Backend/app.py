@@ -4,6 +4,7 @@ from flask import Flask,jsonify
 from flask_cors import CORS
 
 api= Flask(__name__)
+api.json.ensure_ascii = False
 cors=CORS()
 miConexion = pymongo.MongoClient(URI)
 baseDatos = miConexion["CURSOS_CTPI_2026_NICOLAS"]
@@ -33,6 +34,17 @@ def programasPorNivel(nivel):
         "Nivel de formación":nivel,
         "Programas":programas
     })    
+
+@api.route('/api/certificados')
+def certificadosAdso():
+    cerficados= aprendices.find({
+        "PROGRAMA":"ANALISIS Y DESARROLLO DE SOFTWARE.","ESTADO_APRENDIZ":"Certificado"},
+        {"_id":0,"FICHA":1,"NOMBRE":1,"PRIMER_APELLIDO":1,"SEGUNDO_APELLIDO":1}
+        )
+    return jsonify({
+        "Programa":"ANALISIS Y DESARROLLO DE SOFTWARE.",
+        "Aprendices_Certificados":list(cerficados)
+    })
 
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
