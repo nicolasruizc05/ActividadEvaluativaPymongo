@@ -14,6 +14,16 @@ def cantidadAprendices():
     cantidad= aprendices.count_documents({})
     return jsonify({"CantidadAprendices":cantidad})
 
+@api.route('/api/cantidadPorNivel/<nivel>')
+def cantidadPorNivel(nivel):
+    cantidad= aprendices.count_documents({
+        "NIVEL_DE_FORMACION":nivel
+    })
+    return jsonify({
+        "Nivel de formacion": nivel,
+        "Cantidad": cantidad
+    })
+    
 
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
