@@ -23,7 +23,16 @@ def cantidadPorNivel(nivel):
         "Nivel de formacion": nivel,
         "Cantidad": cantidad
     })
-    
+
+@api.route('/api/programas/<nivel>')
+def programasPorNivel(nivel):
+    programas = aprendices.find({
+        "NIVEL_DE_FORMACION":nivel
+    }).distinct("PROGRAMA")
+    return jsonify({
+        "Nivel de formación":nivel,
+        "Programas":programas
+    })    
 
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
