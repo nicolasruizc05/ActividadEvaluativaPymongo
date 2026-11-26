@@ -63,5 +63,14 @@ def fichaTerminada(programa):
     return jsonify({
         "Datos de aprendices":list(porUnificacion)
     })
+
+@api.route('/api/listadoAprendices/<programa>')
+def listadoAprendicesPorPrograma(programa):
+    listado=aprendices.find({"PROGRAMA":programa},
+        {"_id":0,"PROGRAMA":1,"FICHA":1,"NOMBRE":1,"PRIMER_APELLIDO":1,"SEGUNDO_APELLIDO":1})
+    return jsonify({
+        "Listado de Aprendices":list(listado)
+    })
+
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
