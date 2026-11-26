@@ -46,5 +46,15 @@ def certificadosAdso():
         "Aprendices_Certificados":list(cerficados)
     })
 
+@api.route('/api/porCertificar/<ficha>/<limite>')
+def porCertificar(ficha,limite):
+    porcertificar= aprendices.find({
+        "FICHA":int(ficha),"ESTADO_APRENDIZ":"Por certificar"},
+        {"_id":0,"FICHA":1,"NOMBRE":1,"PRIMER_APELLIDO":1,"SEGUNDO_APELLIDO":1,"PROGRAMA":1}
+        ).limit(int(limite))
+    return jsonify({
+        "Aprendices por Certificar":list(porcertificar)
+    })
+
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
