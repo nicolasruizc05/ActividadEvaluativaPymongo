@@ -80,5 +80,13 @@ def cantidadAprendicesPorPrograma(programa):
         "Cantidad de aprendices:":conteo
     })
 
+@api.route('/api/listadoAprendices/<ficha>/<estado>')
+def listadoAprendicesPorFicha(ficha, estado):
+    lista=aprendices.find({"FICHA":int(ficha),"ESTADO_APRENDIZ":estado},
+        {"_id":0,"FICHA":1,"NOMBRE":1,"PRIMER_APELLIDO":1,"SEGUNDO_APELLIDO":1,"PROGRAMA":1})
+    return jsonify({
+        "Aprendices":list(lista)
+    })
+
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
