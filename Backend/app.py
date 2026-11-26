@@ -72,5 +72,13 @@ def listadoAprendicesPorPrograma(programa):
         "Listado de Aprendices":list(listado)
     })
 
+@api.route('/api/cantidadAprendicesPorPrograma/<programa>')
+def cantidadAprendicesPorPrograma(programa):
+    conteo=aprendices.count_documents({"PROGRAMA":programa,"ESTADO_APRENDIZ":"Certificado"})
+    return jsonify({
+        "Programa":programa,
+        "Cantidad de aprendices:":conteo
+    })
+
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
