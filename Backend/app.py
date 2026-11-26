@@ -88,5 +88,12 @@ def listadoAprendicesPorFicha(ficha, estado):
         "Aprendices":list(lista)
     })
 
+@api.route('/api/programas/<modalida>')
+def programasPorModalidad(modalidad):
+    programas=aprendices.find({"NIVEL_DE_FORMACION":modalidad}).distinct("PROGRAMA")
+    return jsonify({
+        "Programas":list(programas)
+    })
+
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
