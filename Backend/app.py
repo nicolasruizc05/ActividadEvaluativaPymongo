@@ -56,5 +56,12 @@ def porCertificar(ficha,limite):
         "Aprendices por Certificar":list(porcertificar)
     })
 
+@api.route('/api/fichaTerminada/<programa>')
+def fichaTerminada(programa):
+    porUnificacion=aprendices.find({"ESTADO_FICHA":"Terminada por unificación","PROGRAMA":programa},
+        {"_id":0,"FICHA":1,"NUMERO_DOCUMENTO":1,"NOMBRE":1,"PRIMER_APELLIDO":1,"SEGUNDO_APELLIDO":1})
+    return jsonify({
+        "Datos de aprendices":list(porUnificacion)
+    })
 if __name__ == '__main__':
     api.run(debug=True, port=5000)
